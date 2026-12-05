@@ -7,6 +7,22 @@ use App\Models\Product;
 
 class ProductController extends Controller
 {
+    public function get(Request $request) 
+    {
+        $query = Product::query();
+
+        $keyword = $request->query('keyword');
+
+        if ($keyword) {
+            $query->where('name', 'like', '%'. $keyword .'%');
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $query->get(),
+        ]);
+    }
+
     public function getNew(Request $request)
     {
         $limit = $request->query('limit');

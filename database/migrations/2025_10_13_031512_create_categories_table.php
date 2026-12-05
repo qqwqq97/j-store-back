@@ -27,7 +27,7 @@ return new class extends Migration
             [
                 'name' => 'ALL',
                 'img' => null,
-                'path' => '/products/all',
+                'path' => '/products',
                 'parent_id' => null,
                 'created_at' => now(),
                 'updated_at' => now()

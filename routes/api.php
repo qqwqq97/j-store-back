@@ -22,6 +22,7 @@ Route::prefix('api')->group(function () {
   Route::post('/login', [AuthController::class, 'login']);
   Route::post('/logout', [AuthController::class, 'logout']);
   Route::get('/categories', [CategoryController::class, 'get']);
+  Route::get('/products', [ProductController::class, 'get']);
   Route::get('/products/new', [ProductController::class, 'getNew']);
   Route::get('/products/detail/{id}', [ProductController::class, 'detail']);
   Route::middleware('auth:sanctum')->group(function () {
